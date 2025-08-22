@@ -7,7 +7,7 @@ Summary:	GNOME Initial Setup utility
 Summary(pl.UTF-8):	GNOME Initial Setup - narzędzie do wstępnej konfiguracji środowiska
 Name:		gnome-initial-setup
 Version:	48.1
-Release:	1
+Release:	2
 License:	GPL v2+
 Group:		X11/Applications
 Source0:	https://download.gnome.org/sources/gnome-initial-setup/48/%{name}-%{version}.tar.xz
@@ -39,13 +39,13 @@ BuildRequires:	libmalcontent-ui-devel >= 0.11.0
 %endif
 BuildRequires:	libnma-gtk4-devel >= 1.0
 BuildRequires:	libpwquality-devel
+BuildRequires:	librest-devel >= 0.9
 BuildRequires:	libsecret-devel >= 0.18.8
 BuildRequires:	meson >= 0.53.0
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pango-devel >= 1:1.32.5
 BuildRequires:	pkgconfig
 BuildRequires:	polkit-devel >= 0.103
-BuildRequires:	rest1-devel >= 0.9
 BuildRequires:	rpmbuild(macros) >= 2.042
 BuildRequires:	systemd-units >= 1:242
 BuildRequires:	tar >= 1:1.22
@@ -74,6 +74,7 @@ Requires:	ibus >= 1.4.99
 Requires:	iso-codes
 Requires:	libadwaita >= 1.2
 Requires:	libgweather4 >= 4.0
+Requires:	librest >= 0.9
 Requires:	libsecret >= 0.18.8
 %if %{with malcontent}
 Requires:	libmalcontent-ui >= 0.11.0
@@ -81,7 +82,6 @@ Requires:	malcontent >= 0.6.0
 %endif
 Requires:	pango >= 1:1.32.5
 Requires:	polkit >= 0.103
-Requires:	rest1 >= 0.9
 Requires:	systemd-units >= 1:242
 Requires:	tecla
 Provides:	group(gnome-initial-setup)
