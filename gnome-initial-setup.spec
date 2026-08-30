@@ -6,12 +6,12 @@
 Summary:	GNOME Initial Setup utility
 Summary(pl.UTF-8):	GNOME Initial Setup - narzędzie do wstępnej konfiguracji środowiska
 Name:		gnome-initial-setup
-Version:	48.1
-Release:	3
+Version:	50.1
+Release:	1
 License:	GPL v2+
 Group:		X11/Applications
-Source0:	https://download.gnome.org/sources/gnome-initial-setup/48/%{name}-%{version}.tar.xz
-# Source0-md5:	4c16cfe1a600af194584c88cc20ecdec
+Source0:	https://download.gnome.org/sources/gnome-initial-setup/50/%{name}-%{version}.tar.xz
+# Source0-md5:	0928bf3b585fbaf8653b173e2b93e274
 Patch0:		%{name}-heimdal.patch
 URL:		https://wiki.gnome.org/Design/OS/InitialSetup
 BuildRequires:	NetworkManager-devel >= 2:1.2
@@ -34,7 +34,7 @@ BuildRequires:	json-glib-devel
 BuildRequires:	libadwaita-devel >= 1.2
 BuildRequires:	libgweather4-devel >= 4.0
 %if %{with malcontent}
-BuildRequires:	libmalcontent-devel >= 0.6.0
+BuildRequires:	libmalcontent-devel >= 0.14
 BuildRequires:	libmalcontent-ui-devel >= 0.11.0
 %endif
 BuildRequires:	libnma-gtk4-devel >= 1.0
@@ -62,7 +62,7 @@ Requires:	gdm >= 3.8.3
 Requires:	geoclue2 >= 2.6.0
 Requires:	glib2 >= 1:2.63.1
 Requires:	gnome-desktop4 >= 42
-Requires:	gnome-session >= 1:44
+Requires:	gnome-session >= 1:49
 %ifarch %{ix86} %{x8664} aarch64
 # where available
 Requires:	gnome-tour >= 3.38
@@ -78,7 +78,7 @@ Requires:	librest >= 0.9
 Requires:	libsecret >= 0.18.8
 %if %{with malcontent}
 Requires:	libmalcontent-ui >= 0.11.0
-Requires:	malcontent >= 0.6.0
+Requires:	malcontent >= 0.14
 %endif
 Requires:	pango >= 1:1.32.5
 Requires:	polkit >= 0.103
@@ -130,8 +130,6 @@ rm -rf $RPM_BUILD_ROOT
 %files -f %{name}.lang
 %defattr(644,root,root,755)
 %doc NEWS README.md
-/etc/xdg/autostart/gnome-initial-setup-copy-worker.desktop
-/etc/xdg/autostart/gnome-initial-setup-first-login.desktop
 %attr(755,root,root) %{_libexecdir}/gnome-initial-setup
 %attr(755,root,root) %{_libexecdir}/gnome-initial-setup-copy-worker
 %{_datadir}/dconf/profile/gnome-initial-setup
@@ -140,9 +138,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/gnome-shell/modes/initial-setup.json
 %{_datadir}/polkit-1/rules.d/20-gnome-initial-setup.rules
 %{_desktopdir}/gnome-initial-setup.desktop
-%{systemduserunitdir}/basic.target.wants/gnome-initial-setup-copy-worker.service
-%{systemduserunitdir}/gnome-session.target.wants/gnome-initial-setup-first-login.service
-%{systemduserunitdir}/gnome-session@gnome-initial-setup.target.d
+%{systemduserunitdir}/gnome-initial-setup.service
 %{systemduserunitdir}/gnome-initial-setup-copy-worker.service
 %{systemduserunitdir}/gnome-initial-setup-first-login.service
-/usr/lib/sysusers.d/gnome-initial-setup.conf
+%dir %{systemduserunitdir}/graphical-session-pre.target.wants
+%{systemduserunitdir}/graphical-session-pre.target.wants/gnome-initial-setup-copy-worker.service
+%{systemduserunitdir}/gnome-session.target.wants/gnome-initial-setup-first-login.service
+%{systemduserunitdir}/gnome-session@gnome-initial-setup.target.d
+%{_sysusersdir}/gnome-initial-setup.conf
