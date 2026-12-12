@@ -6,16 +6,16 @@
 Summary:	GNOME Initial Setup utility
 Summary(pl.UTF-8):	GNOME Initial Setup - narzędzie do wstępnej konfiguracji środowiska
 Name:		gnome-initial-setup
-Version:	50.1
+Version:	51.1
 Release:	1
 License:	GPL v2+
 Group:		X11/Applications
-Source0:	https://download.gnome.org/sources/gnome-initial-setup/50/%{name}-%{version}.tar.xz
-# Source0-md5:	0928bf3b585fbaf8653b173e2b93e274
+Source0:	https://download.gnome.org/sources/gnome-initial-setup/51/%{name}-%{version}.tar.xz
+# Source0-md5:	45b5b5fd15ad1959967ae4e407baeb98
 Patch0:		%{name}-heimdal.patch
 URL:		https://wiki.gnome.org/Design/OS/InitialSetup
 BuildRequires:	NetworkManager-devel >= 2:1.2
-BuildRequires:	accountsservice-devel
+BuildRequires:	accountsservice-devel >= 26.12.8
 BuildRequires:	fontconfig-devel
 BuildRequires:	gdm-devel >= 3.8.3
 BuildRequires:	geoclue2-devel >= 2.6.0
@@ -39,9 +39,8 @@ BuildRequires:	libmalcontent-ui-devel >= 0.11.0
 %endif
 BuildRequires:	libnma-gtk4-devel >= 1.0
 BuildRequires:	libpwquality-devel
-BuildRequires:	librest-devel >= 0.9
 BuildRequires:	libsecret-devel >= 0.18.8
-BuildRequires:	meson >= 0.53.0
+BuildRequires:	meson >= 0.60.0
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pango-devel >= 1:1.32.5
 BuildRequires:	pkgconfig
@@ -57,30 +56,30 @@ Requires(pre):	/usr/sbin/useradd
 Requires(postun):	/usr/sbin/groupdel
 Requires(postun):	/usr/sbin/userdel
 Requires:	NetworkManager >= 2:1.2
-Requires:	NetworkManager-gtk-lib >= 1.0
+Requires:	accountsservice >= 26.12.8
 Requires:	gdm >= 3.8.3
 Requires:	geoclue2 >= 2.6.0
-Requires:	glib2 >= 1:2.63.1
-Requires:	gnome-desktop4 >= 42
+Requires:	glib2%{?_isa} >= 1:2.63.1
+Requires:	gnome-desktop4%{?_isa} >= 42
 Requires:	gnome-session >= 1:49
 %ifarch %{ix86} %{x8664} aarch64
 # where available
 Requires:	gnome-tour >= 3.38
 %endif
 Requires:	gsettings-desktop-schemas >= 3.37.1
-Requires:	gtk4 >= 4.17
-Requires:	gtk-webkit6 >= 2.40.0
+Requires:	gtk4%{?_isa} >= 4.17
+Requires:	gtk-webkit6%{?_isa} >= 2.40.0
 Requires:	ibus >= 1.4.99
 Requires:	iso-codes
-Requires:	libadwaita >= 1.2
-Requires:	libgweather4 >= 4.0
-Requires:	librest >= 0.9
-Requires:	libsecret >= 0.18.8
+Requires:	libadwaita%{?_isa} >= 1.2
+Requires:	libgweather4%{?_isa} >= 4.0
+Requires:	libnma-gtk4%{?_isa} >= 1.0
+Requires:	libsecret%{?_isa} >= 0.18.8
 %if %{with malcontent}
-Requires:	libmalcontent-ui >= 0.11.0
-Requires:	malcontent >= 0.14
+Requires:	libmalcontent-ui%{?_isa} >= 0.11.0
+Requires:	malcontent%{?_isa} >= 0.14
 %endif
-Requires:	pango >= 1:1.32.5
+Requires:	pango%{?_isa} >= 1:1.32.5
 Requires:	polkit >= 0.103
 Requires:	systemd-units >= 1:242
 Requires:	tecla
